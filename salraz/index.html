@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALRAZ | High-End Modern Streetwear</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Ticker Bar -->
+    <div class="ticker-bar">
+        <span>NEW DROP VOL. 01 IS NOW LIVE</span> • <span>FREE SHIPPING ACROSS PAKISTAN</span> • <span>SALRAZ LUXURY URBANWEAR</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">SALRAZ</div>
+        <nav class="nav-links">
+            <a href="#">COLLECTION</a>
+            <a href="#">HOODIES</a>
+            <a href="#">CARGOS</a>
+            <a href="#">TEES</a>
+        </nav>
+        <div class="cart-trigger" onclick="openOrderModal('SALRAZ Custom Item')">
+            ORDER BAG (0)
+        </div>
+    </header>
+
+    <!-- Ultra-Modern Hero Banner -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="tag">ESSENTIALS '26</span>
+            <h1>DEFINING URBAN CULTURE</h1>
+            <p>Elevated streetwear engineered for the bold.</p>
+            <a href="#shop" class="hero-btn">DISCOVER DROP</a>
+        </div>
+    </section>
+
+    <!-- Product Grid Section -->
+    <section class="shop-section" id="shop">
+        <div class="section-header">
+            <h2>LATEST DROPS</h2>
+            <p>Select an item to place a quick order via WhatsApp</p>
+        </div>
+
+        <div class="product-grid">
+            
+            <!-- Item 1 -->
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800" alt="SALRAZ Heavy Hoodie">
+                    <span class="badge">HOT</span>
+                    <button class="quick-add" onclick="openOrderModal('SALRAZ Heavyweight Oversized Hoodie', 'PKR 4,800')">QUICK ORDER</button>
+                </div>
+                <div class="details">
+                    <h3>SALRAZ Heavyweight Oversized Hoodie</h3>
+                    <div class="price-row">
+                        <span class="price">PKR 4,800</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=800" alt="SALRAZ Cargo Pants">
+                    <button class="quick-add" onclick="openOrderModal('SALRAZ Minimalist Cargo Pants', 'PKR 3,900')">QUICK ORDER</button>
+                </div>
+                <div class="details">
+                    <h3>SALRAZ Minimalist Cargo Pants</h3>
+                    <div class="price-row">
+                        <span class="price">PKR 3,900</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800" alt="SALRAZ Graphic Tee">
+                    <span class="badge new">NEW</span>
+                    <button class="quick-add" onclick="openOrderModal('SALRAZ Acid-Wash Boxy Tee', 'PKR 2,600')">QUICK ORDER</button>
+                </div>
+                <div class="details">
+                    <h3>SALRAZ Acid-Wash Boxy Tee</h3>
+                    <div class="price-row">
+                        <span class="price">PKR 2,600</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=800" alt="SALRAZ Denim Jacket">
+                    <button class="quick-add" onclick="openOrderModal('SALRAZ Raw Denim Jacket', 'PKR 6,200')">QUICK ORDER</button>
+                </div>
+                <div class="details">
+                    <h3>SALRAZ Raw Denim Jacket</h3>
+                    <div class="price-row">
+                        <span class="price">PKR 6,200</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modern Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeOrderModal()">&times;</span>
+            <div class="modal-header">
+                <h2>SALRAZ DIRECT ORDER</h2>
+                <p>Order instantly via WhatsApp</p>
+            </div>
+            
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="field">
+                    <label>PRODUCT</label>
+                    <input type="text" id="pName" readonly>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label>SIZE</label>
+                        <select id="pSize" required>
+                            <option value="S">Small (S)</option>
+                            <option value="M" selected>Medium (M)</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL">Extra Large (XL)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>PRICE</label>
+                        <input type="text" id="pPrice" readonly>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>YOUR NAME</label>
+                    <input type="text" id="cName" placeholder="Full Name" required>
+                </div>
+
+                <div class="field">
+                    <label>PHONE / WHATSAPP NUMBER</label>
+                    <input type="tel" id="cPhone" placeholder="0300 1234567" required>
+                </div>
+
+                <div class="field">
+                    <label>DELIVERY ADDRESS</label>
+                    <textarea id="cAddress" rows="2" placeholder="Complete address & city" required></textarea>
+                </div>
+
+                <button type="submit" class="whatsapp-btn">CONFIRM VIA WHATSAPP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer>
+        <p>&copy; 2026 SALRAZ ARCHIVE. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
